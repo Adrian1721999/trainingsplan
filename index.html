@@ -107,6 +107,18 @@ input{width:100%;font-size:17px;padding:12px;border-radius:12px;border:1px solid
 .hist h3{font:700 18px/1.2 "Barlow Condensed",sans-serif;margin:0 0 6px}
 .hist div{display:flex;justify-content:space-between;font-size:14px;padding:5px 0;border-bottom:1px solid var(--line)}
 .hist div span:first-child{color:var(--mute)}
+.tg{display:flex;align-items:center;gap:12px;margin:16px 0 4px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:16px;font-weight:600;cursor:pointer}
+.tg input{width:24px;height:24px;flex:none;accent-color:var(--acc);margin:0}
+.tg small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+.s4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.s4 div{display:grid;gap:4px;text-align:center}
+.s4 b{font:700 17px/1.2 "Barlow Condensed",sans-serif}
+.s4 input{text-align:center;font:700 22px/1 "Barlow Condensed",sans-serif;padding:10px 2px}
+.s4 small{font-size:12px;color:var(--mute);margin-top:-2px}
+.sets{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0;margin-top:4px;text-align:center}
+.sets span{background:var(--bg);border-radius:10px;padding:5px 2px 6px;font-size:13px;color:var(--mute);line-height:1.25}
+.sets b{display:block;font:700 20px/1.1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.sets i{display:block;font-style:normal;font-size:11px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 84px);background:var(--ink);color:var(--bg);padding:10px 10px 10px 16px;border-radius:12px;display:none;gap:12px;align-items:center;z-index:30;font-size:14px}
 .toast.open{display:flex}
 .toast button{color:var(--acc);font-weight:600;padding:8px;min-height:40px}
@@ -133,12 +145,24 @@ input{width:100%;font-size:17px;padding:12px;border-radius:12px;border:1px solid
 <input id="fName" autocomplete="off" placeholder="z. B. Bankdrücken">
 <label>Kategorie</label>
 <div class="cats" id="fCat"></div>
+<label class="tg"><input type="checkbox" id="fEx"><span>Erweiterte Anzeige<small>Jeden Satz einzeln eintragen (bis zu 4)</small></span></label>
+<div id="fSimple">
 <label for="fS">Sätze</label>
 <div class="step"><button data-f="fS" data-d="-1" aria-label="Sätze weniger">−</button><input id="fS" inputmode="numeric"><button data-f="fS" data-d="1" aria-label="Sätze mehr">+</button></div>
 <label for="fR">Wiederholungen</label>
 <div class="step"><button data-f="fR" data-d="-1" aria-label="Wiederholungen weniger">−</button><input id="fR" inputmode="numeric"><button data-f="fR" data-d="1" aria-label="Wiederholungen mehr">+</button></div>
 <label for="fW">Gewicht (kg)</label>
 <div class="step"><button data-f="fW" data-d="-2.5" aria-label="Gewicht weniger">−</button><input id="fW" inputmode="decimal"><button data-f="fW" data-d="2.5" aria-label="Gewicht mehr">+</button></div>
+</div>
+<div id="fSets" hidden>
+<div class="s4">
+<div><b>Satz 1</b><input id="q0r" inputmode="numeric" placeholder="–" aria-label="Satz 1 Wiederholungen"><small>Wdh</small><input id="q0w" inputmode="decimal" placeholder="–" aria-label="Satz 1 Gewicht in kg"><small>kg</small></div>
+<div><b>Satz 2</b><input id="q1r" inputmode="numeric" placeholder="–" aria-label="Satz 2 Wiederholungen"><small>Wdh</small><input id="q1w" inputmode="decimal" placeholder="–" aria-label="Satz 2 Gewicht in kg"><small>kg</small></div>
+<div><b>Satz 3</b><input id="q2r" inputmode="numeric" placeholder="–" aria-label="Satz 3 Wiederholungen"><small>Wdh</small><input id="q2w" inputmode="decimal" placeholder="–" aria-label="Satz 3 Gewicht in kg"><small>kg</small></div>
+<div><b>Satz 4</b><input id="q3r" inputmode="numeric" placeholder="–" aria-label="Satz 4 Wiederholungen"><small>Wdh</small><input id="q3w" inputmode="decimal" placeholder="–" aria-label="Satz 4 Gewicht in kg"><small>kg</small></div>
+</div>
+<p class="hint" style="margin-top:8px">Leere Sätze zählen nicht. Für Statistik und „Steigern“ zählt der schwerste Satz.</p>
+</div>
 <label for="fNote">Notiz (optional)</label>
 <input id="fNote" autocomplete="off" placeholder="z. B. Gerät, Studio, Sätze einzeln">
 <div class="row">
@@ -201,7 +225,17 @@ function valTxt(i){
   return `${s} · ${i.w?`<span>${fmt(i.w)} kg</span>`:'<small>Körpergewicht</small>'}`;
 }
 const dD=d=>d.slice(8,10)+'.'+d.slice(5,7)+'.';
-const entTxt=e=>`${e.r?`${e.s} × ${e.r}`:`${e.s} ${e.s===1?'Satz':'Sätze'}`} · ${e.w?fmt(e.w)+' kg':'Körpergewicht'}`;
+// Einzelne Sätze (erweiterte Anzeige): ss=[{r,w},…], max. 4
+const setsTxt=ss=>ss.some(x=>x.w>0)?ss.map(x=>`${x.r}×${fmt(x.w)}`).join(' · ')+' kg':ss.map(x=>x.r).join(' · ')+' Wdh';
+const cpSets=ss=>Array.isArray(ss)&&ss.length?ss.slice(0,4).map(x=>({r:Math.max(0,Math.round(num(x.r))),w:Math.max(0,num(x.w))})):null;
+// Zusammenfassung: Anzahl Sätze, schwerster Satz (bei Körpergewicht: meiste Wdh)
+function sumSets(ss){
+  const w=Math.max(...ss.map(x=>x.w));
+  return {s:ss.length,w,r:w?ss.find(x=>x.w===w).r:Math.max(...ss.map(x=>x.r))};
+}
+const isEx=i=>!!(i.ex&&i.ss&&i.ss.length);
+const entTxt=e=>e.ss&&e.ss.length?setsTxt(e.ss):`${e.r?`${e.s} × ${e.r}`:`${e.s} ${e.s===1?'Satz':'Sätze'}`} · ${e.w?fmt(e.w)+' kg':'Körpergewicht'}`;
+const logEnt=(i,d)=>({d,s:i.s,r:i.r,w:i.w,...(isEx(i)?{ss:cpSets(i.ss)}:{})});
 const logOf=i=>(i.log||[]).slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
 // Messgröße: Gewicht, bei Körpergewicht-Übungen die Wiederholungen
 const metric=L=>L.some(e=>e.w>0)?'w':'r';
@@ -215,6 +249,11 @@ const delta=(a,b)=>{const s=dSpan(a,b);return s?s+' zum':'<span class="eq">=</sp
 // (bei Übungen ohne Gewicht: bis die Wiederholungen steigen)
 function goalOn(i){
   const u=i.up;if(!u)return false;
+  if(isEx(i)&&u.ss){
+    // erledigt, sobald irgendein Satz mehr Gewicht hat (ohne Gewicht: mehr Wdh) oder ein Satz dazukommt
+    const bw=!u.ss.some(x=>x.w>0)&&!i.ss.some(x=>x.w>0);
+    return !i.ss.some((x,k)=>{const o=u.ss[k];return !o||(bw?x.r>o.r:x.w>o.w)});
+  }
   return (u.w>0||i.w>0)?i.w<=u.w:i.r<=u.r;
 }
 function prevLine(i){
@@ -297,10 +336,11 @@ function render(){
     const done=i.done===t,goal=goalOn(i);
     return `<div class="ex${done?' done':''}${i.x?' hid':''}${goal?' goal':''}">
       <button class="name" data-e="${esc(i.id)}">${esc(i.name)}${i.x?' <small>(ausgeblendet)</small>':''}</button>
-      <button class="val" data-e="${esc(i.id)}" aria-label="Werte bearbeiten">${valTxt(i)}</button>
+      <button class="val" data-e="${esc(i.id)}" aria-label="Werte bearbeiten">${isEx(i)?(i.w?`<small>${i.s} ${i.s===1?'Satz':'Sätze'} · bis</small> <span>${fmt(i.w)} kg</span>`:`<small>${i.s} ${i.s===1?'Satz':'Sätze'} ·</small> <small>Körpergewicht</small>`):valTxt(i)}</button>
       <button class="upb" data-u="${esc(i.id)}" aria-pressed="${!!goal}" aria-label="${goal?'Steigern-Erinnerung entfernen':'Nächstes Mal steigern'}">↑<small>kg</small></button>
       <button class="chk" data-d="${esc(i.id)}" aria-label="${done?'Heute erledigt – zurücknehmen':'Heute erledigt markieren'}" aria-pressed="${done}">✓</button>
-      ${goal?`<div class="goalt">↑ Nächstes Mal steigern: mehr als ${i.up.w||!i.r?fmt(i.up.w)+' kg':i.up.r+' Wdh'}</div>`:''}
+      ${isEx(i)?`<button class="sets" data-e="${esc(i.id)}">${i.ss.map((x,k)=>`<span><i>Satz ${k+1}</i><b>${x.w?fmt(x.w)+' kg':x.r+' Wdh'}</b>${x.w?x.r+' Wdh':'Körpergew.'}</span>`).join('')}</button>`:''}
+      ${goal?`<div class="goalt">↑ Nächstes Mal steigern: ${isEx(i)&&i.up.ss?`mehr als ${setsTxt(i.up.ss)}`:`mehr als ${i.up.w||!i.r?fmt(i.up.w)+' kg':i.up.r+' Wdh'}`}</div>`:''}
       ${i.n?`<div class="note">${esc(i.n)}</div>`:''}
       <div class="prev"><span>${prev}</span>${spark(i)}</div></div>`;
   }).join('');
@@ -317,30 +357,62 @@ function openEd(id){
   $('edT').textContent=it?'Übung bearbeiten':'Neue Übung';
   $('fName').value=it?it.name:'';
   $('fS').value=it?it.s:3;$('fR').value=it?it.r:10;$('fW').value=it?fmt(it.w):'0';$('fNote').value=it?(it.n||''):'';
+  $('fEx').checked=!!(it&&isEx(it));
+  setSets($('fEx').checked?it.ss:null);showMode();
   $('fDel').style.display=it?'':'none';
   drawCats();
   const h=(it&&it.h)||[];
   $('fStats').innerHTML=it?statsHtml(it):'';
   chartLog=it&&logOf(it).length?logOf(it):null;
   chartRO.disconnect();if(chartLog)chartRO.observe($('chart'));
-  $('fHist').innerHTML=h.length?'<h3>Geänderte Werte</h3>'+h.map(x=>`<div><span>${dShort(x.t)}</span><span>${x.s} × ${x.r} · ${fmt(x.w)} kg</span></div>`).join(''):'';
+  $('fHist').innerHTML=h.length?'<h3>Geänderte Werte</h3>'+h.map(x=>`<div><span>${dShort(x.t)}</span><span>${entTxt(x)}</span></div>`).join(''):'';
   $('ov').classList.add('open');
   if(!it)setTimeout(()=>$('fName').focus(),50);
 }
 function drawCats(){$('fCat').innerHTML=CATS.map(c=>`<button data-c="${c.k}" aria-pressed="${c.k===ed.cat}">${c.l}</button>`).join('')}
+// Satz-Felder im Editor
+function setSets(ss){for(let k=0;k<4;k++){const x=ss&&ss[k];$('q'+k+'r').value=x?x.r:'';$('q'+k+'w').value=x?fmt(x.w):''}}
+function readSets(){
+  const out=[];
+  for(let k=0;k<4;k++){
+    const rv=$('q'+k+'r').value.trim(),wv=$('q'+k+'w').value.trim();
+    if(!rv&&!wv)continue;
+    out.push({r:Math.max(0,Math.round(num(rv))),w:Math.max(0,num(wv))});
+  }
+  return out.filter(x=>x.r||x.w);
+}
+function showMode(){const on=$('fEx').checked;$('fSimple').hidden=on;$('fSets').hidden=!on}
+$('fEx').addEventListener('change',()=>{
+  if($('fEx').checked){
+    // aus den normalen Feldern vorbefüllen
+    const s=Math.min(4,Math.max(1,Math.round(num($('fS').value)))),r=Math.round(num($('fR').value)),w=num($('fW').value);
+    setSets(Array.from({length:s},()=>({r,w})));
+  }else{
+    const ss=readSets();
+    if(ss.length){const m=sumSets(ss);$('fS').value=m.s;$('fR').value=m.r;$('fW').value=fmt(m.w)}
+  }
+  showMode();
+});
 function closeEd(){ed=null;chartRO.disconnect();chartLog=null;$('ov').classList.remove('open')}
 function saveEd(){
   const name=$('fName').value.trim();
   if(!name){$('fName').focus();$('fName').placeholder='Bitte einen Namen eingeben';return}
-  const s=Math.max(0,Math.round(num($('fS').value))),r=Math.max(0,Math.round(num($('fR').value))),w=Math.max(0,num($('fW').value));
+  const ex=$('fEx').checked;
+  let s,r,w,ss=null;
+  if(ex){
+    ss=readSets();
+    if(!ss.length){$('q0r').focus();$('q0r').placeholder='Wdh?';return}
+    ({s,r,w}=sumSets(ss));
+  }else{s=Math.max(0,Math.round(num($('fS').value)));r=Math.max(0,Math.round(num($('fR').value)));w=Math.max(0,num($('fW').value))}
   const old=ed.id?items[ed.id]:null;
   const it=old?{...old}:{id:uid(),o:Date.now(),h:[],t:Date.now()};
   it.h=[...(it.h||[])];
-  if(old&&(old.s!==s||old.r!==r||old.w!==w)){it.h.unshift({t:old.t||Date.now(),s:old.s,r:old.r,w:old.w});it.h=it.h.slice(0,40);it.t=Date.now()}
-  Object.assign(it,{name,cat:ed.cat,s,r,w,n:$('fNote').value.trim()});
+  const sk=x=>JSON.stringify(isEx(x)?x.ss:null);
+  if(old&&(old.s!==s||old.r!==r||old.w!==w||sk(old)!==JSON.stringify(ss))){it.h.unshift(logEnt(old,0));delete it.h[0].d;it.h[0].t=old.t||Date.now();it.h=it.h.slice(0,40);it.t=Date.now()}
+  Object.assign(it,{name,cat:ed.cat,s,r,w,ex,ss,n:$('fNote').value.trim()});
   if(it.up&&!goalOn(it))it.up=null;
   // heute schon abgehakt? dann den gespeicherten Trainingstag mit anpassen
-  if(it.done===today())it.log=(it.log||[]).map(e=>e.d===it.done?{d:e.d,s,r,w}:e);
+  if(it.done===today())it.log=(it.log||[]).map(e=>e.d===it.done?logEnt(it,e.d):e);
   if(it.cat!==tab){tab=it.cat;history.replaceState(null,'','#'+tab)}
   closeEd();put(it);
 }
@@ -350,7 +422,10 @@ function toast(msg,fn){
 }
 
 /* ---------- Backup: Export & Import ---------- */
-const CSVH=['Typ','ID','Kategorie','Übung','Datum','Sätze','Wdh','Gewicht_kg','Notiz','Reihenfolge','Ausgeblendet','Steigern_ab_kg','Steigern_ab_Wdh','Heute_erledigt'];
+const CSVH=['Typ','ID','Kategorie','Übung','Datum','Sätze','Wdh','Gewicht_kg','Notiz','Reihenfolge','Ausgeblendet','Steigern_ab_kg','Steigern_ab_Wdh','Heute_erledigt','Sätze_einzeln','Erweitert','Steigern_Sätze'];
+// Sätze als Text, z. B. "8x5 | 6x5 | 8x7,5"
+const ssOut=ss=>ss&&ss.length?ss.map(x=>x.r+'x'+dec(x.w)).join(' | '):'';
+const ssIn=t=>cpSets(String(t||'').split('|').map(p=>p.match(/(\d+)\s*[x×]\s*([\d.,]+)/)).filter(Boolean).map(m=>({r:m[1],w:m[2]})));
 const catL=k=>CATS.find(c=>c.k===k)?.l||k;
 const catK=l=>CATS.find(c=>c.l===l||c.k===l||c.t===l)?.k||'push';
 const dec=n=>String(n??'').replace('.',',');
@@ -358,9 +433,9 @@ function toCsv(){
   const q=v=>{v=String(v??'');return /[;"\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
   const rows=[CSVH];
   Object.values(items).sort((a,b)=>a.cat.localeCompare(b.cat)||a.o-b.o).forEach(i=>{
-    rows.push(['Übung',i.id,catL(i.cat),i.name,i.t?ymd(new Date(i.t)):'',i.s,i.r,dec(i.w),i.n||'',i.o,i.x?'ja':'',i.up?dec(i.up.w):'',i.up?i.up.r:'',i.done||'']);
-    logOf(i).forEach(e=>rows.push(['Training',i.id,catL(i.cat),i.name,e.d,e.s,e.r,dec(e.w),'','','','','','']));
-    (i.h||[]).forEach(e=>rows.push(['Änderung',i.id,catL(i.cat),i.name,ymd(new Date(e.t)),e.s,e.r,dec(e.w),'','','','','','']));
+    rows.push(['Übung',i.id,catL(i.cat),i.name,i.t?ymd(new Date(i.t)):'',i.s,i.r,dec(i.w),i.n||'',i.o,i.x?'ja':'',i.up?dec(i.up.w):'',i.up?i.up.r:'',i.done||'',ssOut(i.ss),i.ex?'ja':'',i.up?ssOut(i.up.ss):'']);
+    logOf(i).forEach(e=>rows.push(['Training',i.id,catL(i.cat),i.name,e.d,e.s,e.r,dec(e.w),'','','','','','',ssOut(e.ss),'','']));
+    (i.h||[]).forEach(e=>rows.push(['Änderung',i.id,catL(i.cat),i.name,ymd(new Date(e.t)),e.s,e.r,dec(e.w),'','','','','','',ssOut(e.ss),'','']));
   });
   return '\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n');
 }
@@ -385,13 +460,14 @@ function parseCsv(txt){
     const typ=g(r,'Typ'),id=g(r,'ID')||uid();
     const it=res[id]||(res[id]={id,cat:catK(g(r,'Kategorie')),name:g(r,'Übung'),s:3,r:10,w:0,o:Object.keys(res).length+1,t:Date.now(),h:[],log:[],done:'',n:''});
     const e={d:g(r,'Datum'),s:Math.round(num(g(r,'Sätze'))),r:Math.round(num(g(r,'Wdh'))),w:num(g(r,'Gewicht_kg'))};
+    const ss=ssIn(g(r,'Sätze_einzeln'));if(ss)e.ss=ss;
     if(typ==='Übung'){
-      Object.assign(it,{cat:catK(g(r,'Kategorie')),name:g(r,'Übung'),s:e.s,r:e.r,w:e.w,n:g(r,'Notiz'),x:/^(ja|1|x|true)$/i.test(g(r,'Ausgeblendet')),done:g(r,'Heute_erledigt')});
+      Object.assign(it,{cat:catK(g(r,'Kategorie')),name:g(r,'Übung'),s:e.s,r:e.r,w:e.w,n:g(r,'Notiz'),x:/^(ja|1|x|true)$/i.test(g(r,'Ausgeblendet')),done:g(r,'Heute_erledigt'),ss,ex:!!ss&&/^(ja|1|x|true)$/i.test(g(r,'Erweitert'))});
       if(g(r,'Reihenfolge'))it.o=num(g(r,'Reihenfolge'));
       if(e.d)it.t=new Date(e.d+'T12:00').getTime()||Date.now();
-      if(g(r,'Steigern_ab_kg')!==''||g(r,'Steigern_ab_Wdh')!=='')it.up={w:num(g(r,'Steigern_ab_kg')),r:Math.round(num(g(r,'Steigern_ab_Wdh'))),d:today()};
+      if(g(r,'Steigern_ab_kg')!==''||g(r,'Steigern_ab_Wdh')!==''){it.up={w:num(g(r,'Steigern_ab_kg')),r:Math.round(num(g(r,'Steigern_ab_Wdh'))),d:today()};const us=ssIn(g(r,'Steigern_Sätze'));if(us)it.up.ss=us}
     }else if(typ==='Training'&&/^\d{4}-\d{2}-\d{2}$/.test(e.d))it.log.push(e);
-    else if(typ==='Änderung')it.h.push({t:new Date(e.d+'T12:00').getTime()||Date.now(),s:e.s,r:e.r,w:e.w});
+    else if(typ==='Änderung'){const h={t:new Date(e.d+'T12:00').getTime()||Date.now(),s:e.s,r:e.r,w:e.w};if(ss)h.ss=ss;it.h.push(h)}
   });
   return Object.values(res);
 }
@@ -402,12 +478,15 @@ function clean(list){
     if(!v||!v.name)return;
     const id=String(v.id||uid());
     const arr=a=>Array.isArray(a)?a:[];
+    const wss=(o,x)=>{const ss=cpSets(x&&x.ss);if(ss)o.ss=ss;return o};
+    const ss=cpSets(v.ss);
     out[id]={id,cat:CATS.some(c=>c.k===v.cat)?v.cat:'push',name:String(v.name),
       s:Math.round(num(v.s)),r:Math.round(num(v.r)),w:num(v.w),n:String(v.n||''),
       o:isFinite(+v.o)?+v.o:k+1,t:+v.t||Date.now(),done:String(v.done||''),x:!!v.x,
-      up:v.up&&typeof v.up==='object'?{w:num(v.up.w),r:Math.round(num(v.up.r)),d:String(v.up.d||today())}:null,
-      h:arr(v.h).map(e=>({t:+e.t||Date.now(),s:Math.round(num(e.s)),r:Math.round(num(e.r)),w:num(e.w)})),
-      log:arr(v.log).filter(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.d)).map(e=>({d:e.d,s:Math.round(num(e.s)),r:Math.round(num(e.r)),w:num(e.w)}))};
+      ex:!!(v.ex&&ss),ss,
+      up:v.up&&typeof v.up==='object'?wss({w:num(v.up.w),r:Math.round(num(v.up.r)),d:String(v.up.d||today())},v.up):null,
+      h:arr(v.h).map(e=>wss({t:+e.t||Date.now(),s:Math.round(num(e.s)),r:Math.round(num(e.r)),w:num(e.w)},e)),
+      log:arr(v.log).filter(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.d)).map(e=>wss({d:e.d,s:Math.round(num(e.s)),r:Math.round(num(e.r)),w:num(e.w)},e))};
   });
   return out;
 }
@@ -476,13 +555,13 @@ $('list').addEventListener('click',e=>{
     const it={...items[d.dataset.d]},t=today(),was=it.done===t;
     it.done=was?'':t;
     it.log=(it.log||[]).filter(x=>x.d!==t);
-    if(!was)it.log.push({d:t,s:it.s,r:it.r,w:it.w});
+    if(!was)it.log.push(logEnt(it,t));
     it.log.sort((a,b)=>a.d<b.d?-1:1);it.log=it.log.slice(-300);
     put(it);
   }
   const u=e.target.closest('[data-u]');if(u){
     const it={...items[u.dataset.u]};
-    it.up=goalOn(it)?null:{w:it.w,r:it.r,d:today()};
+    it.up=goalOn(it)?null:{w:it.w,r:it.r,d:today(),...(isEx(it)?{ss:cpSets(it.ss)}:{})};
     put(it);
     if(it.up)toast('Gemerkt: nächstes Mal steigern',()=>put({...items[it.id],up:null}));
   }

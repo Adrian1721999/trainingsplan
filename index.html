@@ -11,14 +11,13 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="apple-touch-icon.png">
 <title>Trainingsplan</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#eceae4,#101114);--card:light-dark(#ffffff,#1c1e23);--ink:light-dark(#16181c,#f2f1ec);--mute:light-dark(#62656c,#a3a6ad);
---line:light-dark(#d9d6ce,#2c2f36);--acc:#ff4b2b;--ok:#1f9d55;--head:#16181c;--headink:#f2f1ec}
+--line:light-dark(#d9d6ce,#2c2f36);--acc:#ff4b2b;--ok:#1f9d55;--head:#16181c;--headink:#f2f1ec;
+--fc:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0;touch-action:manipulation} /* kein Zoom bei schnellem Doppeltippen */
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;-webkit-user-select:none;user-select:none}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -27,7 +26,7 @@ header{background:var(--head);color:var(--headink);padding:calc(env(safe-area-in
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .datab{border:1px solid #3a3d44;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;color:#f2f1ec;min-height:44px;margin-top:2px}
 .datab.warn{border-color:var(--acc);color:#fff;background:var(--acc)}
-h1{font:700 40px/1.05 "Barlow Condensed",sans-serif;margin:0 0 4px;letter-spacing:.01em}
+h1{font:700 40px/1.05 var(--fc);margin:0 0 4px;letter-spacing:.01em}
 .sr{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
 .sub{color:#a3a6ad;font-size:14px;line-height:1.3;margin:0;flex:1}
 .stb{border:1px solid #3a3d44;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;color:#f2f1ec;min-height:44px;max-width:60%;display:flex;gap:8px;align-items:center}
@@ -36,20 +35,20 @@ h1{font:700 40px/1.05 "Barlow Condensed",sans-serif;margin:0 0 4px;letter-spacin
 .rt{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px;margin-top:6px}
 .rt small{font-size:13px;color:var(--mute)}
 nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
-nav button{padding:10px 4px 12px;border-radius:12px 12px 0 0;color:#a3a6ad;font:600 17px/1.1 "Barlow Condensed",sans-serif;text-align:center;min-height:56px;overflow-wrap:anywhere}
-nav button small{display:block;font:500 11px/1.2 Inter,sans-serif;margin-top:3px;opacity:.85}
+nav button{padding:10px 4px 12px;border-radius:12px 12px 0 0;color:#a3a6ad;font:600 17px/1.1 var(--fc);text-align:center;min-height:56px;overflow-wrap:anywhere}
+nav button small{display:block;font:500 11px/1.2 system-ui,-apple-system,sans-serif;margin-top:3px;opacity:.85}
 nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 main{padding:16px 16px calc(env(safe-area-inset-bottom) + 110px)}
 .list{display:grid;gap:10px}
 .ex{background:var(--card);border-radius:16px;padding:14px 14px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 8px;align-items:center;border:1px solid var(--line)}
-.upb{grid-column:2;grid-row:1/3;width:52px;height:52px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:var(--mute);font:700 20px/1 Inter,sans-serif}
+.upb{grid-column:2;grid-row:1/3;width:52px;height:52px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:var(--mute);font:700 20px/1 system-ui,-apple-system,sans-serif}
 .upb small{display:block;font-size:10px;font-weight:600;margin-top:-2px}
 .upb[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .ex.goal{border-color:var(--acc)}
 .ex .goalt{grid-column:1/-1;font-size:14px;font-weight:600;color:var(--acc)}
 .ex.done{border-color:var(--ok)}
-.ex .name{font:700 22px/1.1 "Barlow Condensed",sans-serif;text-align:start;padding:0;grid-column:1}
-.ex .val{grid-column:1;text-align:start;padding:0;font:700 30px/1.1 "Barlow Condensed",sans-serif}
+.ex .name{font:700 22px/1.1 var(--fc);text-align:start;padding:0;grid-column:1}
+.ex .val{grid-column:1;text-align:start;padding:0;font:700 30px/1.1 var(--fc)}
 .ex .val span{color:var(--acc);white-space:nowrap}
 .ex .val small{font-size:20px;color:var(--mute)}
 @media(max-width:400px){.ex .val{font-size:27px}.upb,.chk{width:46px!important;height:46px!important}}
@@ -59,10 +58,10 @@ main{padding:16px 16px calc(env(safe-area-inset-bottom) + 110px)}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .kpis div{background:var(--bg);border-radius:12px;padding:10px 12px}
 .kpis small{display:block;font-size:13px;color:var(--mute)}
-.kpis b{font:700 26px/1.1 "Barlow Condensed",sans-serif}
+.kpis b{font:700 26px/1.1 var(--fc)}
 .chart{display:block;width:100%;background:var(--bg);border-radius:12px}
-.chart text{font:13px Inter,sans-serif;fill:var(--mute)}
-.chart text.lv{font:700 15px Inter,sans-serif;fill:var(--ink)}
+.chart text{font:13px system-ui,-apple-system,sans-serif;fill:var(--mute)}
+.chart text.lv{font:700 15px system-ui,-apple-system,sans-serif;fill:var(--ink)}
 .nolog{background:var(--bg);border-radius:12px;padding:12px;font-size:14px;color:var(--mute);margin:0}
 #fStats .hist{margin-top:10px}
 .ex .note{grid-column:1/-1;font-size:14px;color:var(--ink);opacity:.85}
@@ -74,7 +73,7 @@ main{padding:16px 16px calc(env(safe-area-inset-bottom) + 110px)}
 .tb[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 [hidden]{display:none!important}
 .ex.hid{opacity:.55;border-style:dashed}
-.ex .name small{font:500 13px Inter,sans-serif;color:var(--mute)}
+.ex .name small{font:500 13px system-ui,-apple-system,sans-serif;color:var(--mute)}
 .ex.sort{grid-template-columns:minmax(0,1fr) auto;align-items:center}
 .ex.sort .name{grid-column:1/-1}
 .mv{display:flex;gap:8px}
@@ -83,19 +82,22 @@ main{padding:16px 16px calc(env(safe-area-inset-bottom) + 110px)}
 .hb{font-size:14px;padding:0 14px;justify-self:end}
 .hb[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .empty{text-align:center;color:var(--mute);padding:40px 16px}
-.empty b{display:block;font:700 26px/1.1 "Barlow Condensed",sans-serif;color:var(--ink);margin-bottom:6px}
+.empty b{display:block;font:700 26px/1.1 var(--fc);color:var(--ink);margin-bottom:6px}
 .fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 18px);background:var(--acc);color:#fff;font-weight:600;padding:14px 24px;border-radius:999px;box-shadow:0 6px 20px rgb(0 0 0/.3);z-index:6;min-height:52px;white-space:nowrap}
 .status{font-size:12px;color:var(--mute);text-align:center;margin-top:18px}
+.pvb{display:block;margin:6px auto 0;min-height:44px;padding:0 14px;font-size:13px;color:var(--mute);text-decoration:underline}
+.sheet h3{font-size:15px;margin:16px 0 4px}
+.sheet a{color:inherit;font-weight:600}
 .ov{position:fixed;inset:0;background:rgb(0 0 0/.5);z-index:20;display:none;align-items:flex-end;justify-content:center}
 .ov.open{display:flex}
 .sheet{background:var(--card);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 18px);max-height:92vh;overflow:auto}
-.sheet h2{font:700 28px/1.1 "Barlow Condensed",sans-serif;margin:0 0 12px}
+.sheet h2{font:700 28px/1.1 var(--fc);margin:0 0 12px}
 .sheet p{margin:0 0 10px;font-size:15px}
 .sheet .hint{font-size:13px;color:var(--mute)}
 label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
 input{width:100%;font-size:17px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
 .step{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px}
-.step input{text-align:center;font:700 26px/1 "Barlow Condensed",sans-serif;padding:8px}
+.step input{text-align:center;font:700 26px/1 var(--fc);padding:8px}
 .step button{background:var(--bg);border:1px solid var(--line);border-radius:12px;font-size:24px;min-height:52px}
 .cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .cats button{border:1px solid var(--line);border-radius:10px;padding:10px 6px;font-size:14px;min-height:44px}
@@ -111,7 +113,7 @@ input{width:100%;font-size:17px;padding:12px;border-radius:12px;border:1px solid
 .msg{margin-top:12px;padding:12px;border-radius:12px;background:var(--bg);font-size:14px}
 .msg:empty{display:none}
 .hist{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
-.hist h3{font:700 18px/1.2 "Barlow Condensed",sans-serif;margin:0 0 6px}
+.hist h3{font:700 18px/1.2 var(--fc);margin:0 0 6px}
 .hist div{display:flex;justify-content:space-between;font-size:14px;padding:5px 0;border-bottom:1px solid var(--line)}
 .hist div span:first-child{color:var(--mute)}
 .tg{display:flex;align-items:center;gap:12px;margin:16px 0 4px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:16px;font-weight:600;cursor:pointer}
@@ -119,12 +121,12 @@ input{width:100%;font-size:17px;padding:12px;border-radius:12px;border:1px solid
 .tg small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
 .s4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
 .s4 div{display:grid;gap:4px;text-align:center}
-.s4 b{font:700 17px/1.2 "Barlow Condensed",sans-serif}
-.s4 input{text-align:center;font:700 22px/1 "Barlow Condensed",sans-serif;padding:10px 2px}
+.s4 b{font:700 17px/1.2 var(--fc)}
+.s4 input{text-align:center;font:700 22px/1 var(--fc);padding:10px 2px}
 .s4 small{font-size:12px;color:var(--mute);margin-top:-2px}
 .sets{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0;margin-top:4px;text-align:center}
 .sets span{background:var(--bg);border-radius:10px;padding:5px 2px 6px;font-size:13px;color:var(--mute);line-height:1.25}
-.sets b{display:block;font:700 20px/1.1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.sets b{display:block;font:700 20px/1.1 var(--fc);color:var(--ink)}
 .sets i{display:block;font-style:normal;font-size:11px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 84px);background:var(--ink);color:var(--bg);padding:10px 10px 10px 16px;border-radius:12px;display:none;gap:12px;align-items:center;z-index:30;font-size:14px}
 .toast.open{display:flex}
@@ -142,6 +144,7 @@ input{width:100%;font-size:17px;padding:12px;border-radius:12px;border:1px solid
 <div class="tools" id="tools"><button id="tSort" class="tb">Sortieren & ausblenden</button><button id="tTabs" class="tb">Reiter ändern</button><button id="tHid" class="tb" hidden></button></div>
 <div class="list" id="list"></div>
 <p class="status" id="status"></p>
+<button class="pvb" id="pOpen">Datenschutz</button>
 </div></main>
 <button class="fab" id="add">+ Übung hinzufügen</button>
 
@@ -215,6 +218,15 @@ input{width:100%;font-size:17px;padding:12px;border-radius:12px;border:1px solid
 </div>
 <div class="msg" id="dMsg" role="status"></div>
 <div class="row"><button class="sec" id="dClose">Schließen</button></div>
+</div></div>
+
+<div class="ov" id="pOv"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pT">
+<h2 id="pT">Datenschutz</h2>
+<h3>Deine Daten bleiben auf dem Gerät</h3><p>Übungen, Trainings, Studios und Notizen speichert die App nur im Speicher deines Browsers. Es gibt keine Anmeldung, keine Cookies, keine Werbung und keine Statistik über Besucher. Nur wenn du selbst ein Backup oder eine Tabelle speicherst oder teilst, gibst du eine Datei weiter. Löschst du die App oder die Browserdaten, sind auch deine Trainings weg.</p>
+<h3>Aufruf der Seite</h3><p>Die Seite liegt bei GitHub Pages, einem Dienst von GitHub (GitHub Inc., USA, und GitHub B.V., Niederlande). Beim Aufruf verarbeitet GitHub technisch nötige Daten. Dazu gehört deine IP-Adresse, die GitHub nach eigenen Angaben aus Sicherheitsgründen speichert. Dabei können Daten in die USA übertragen werden. Auf diese Daten habe ich keinen Zugriff. Rechtsgrundlage ist das berechtigte Interesse, die Seite sicher bereitzustellen (Art. 6 Abs. 1 Buchst. f DSGVO). Mehr dazu in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von GitHub</a>.</p>
+<h3>Deine Rechte</h3><p>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Widerspruch. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren.</p>
+<h3>Kontakt</h3><p>Ich betreibe diese private Seite. Du erreichst mich über das GitHub-Konto, unter dem sie veröffentlicht ist.</p>
+<div class="row"><button class="sec" id="pClose">Schließen</button></div>
 </div></div>
 
 <div class="toast" id="toast"><span id="toastT"></span><button id="toastU">Rückgängig</button></div>
@@ -574,6 +586,9 @@ let pending=null;
 $('dOpen').addEventListener('click',()=>{$('dMsg').textContent='';$('dAsk').hidden=true;backupHint();$('dOv').classList.add('open')});
 $('dClose').addEventListener('click',()=>$('dOv').classList.remove('open'));
 $('dOv').addEventListener('click',e=>{if(e.target===$('dOv'))$('dOv').classList.remove('open')});
+$('pOpen').addEventListener('click',()=>{$('pOv').classList.add('open');$('pOv').firstElementChild.scrollTop=0});
+$('pClose').addEventListener('click',()=>$('pOv').classList.remove('open'));
+$('pOv').addEventListener('click',e=>{if(e.target===$('pOv'))$('pOv').classList.remove('open')});
 $('dJson').addEventListener('click',async()=>{
   const data={app:'trainingsplan',version:2,exportiert:new Date().toISOString(),studios,cur,items:Object.values(items)};
   const m=await deliver(JSON.stringify(data,null,1),`trainingsplan-backup-${today()}.json`,'application/json');
@@ -705,7 +720,7 @@ $('fDel').addEventListener('click',()=>{
 });
 $('toastU').addEventListener('click',()=>{if(undo)undo();undo=null;$('toast').classList.remove('open')});
 addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if(ed)closeEd();closeG();$('dOv').classList.remove('open')}
+  if(e.key==='Escape'){if(ed)closeEd();closeG();$('dOv').classList.remove('open');$('pOv').classList.remove('open')}
   if(e.key==='Enter'&&ed&&e.target.tagName==='INPUT')saveEd();
   if(e.key==='Enter'&&gEd&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox')saveG();
 });
